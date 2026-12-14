@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoonAI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0c1020;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:20px}
+header h1{font-size:34px;color:#b99aff}
+header p{color:#aaa}
+.card{
+ background:#191e33;padding:20px;
+ border-radius:18px;margin:18px 0;
+}
+h2{font-size:19px}
+label{display:block;margin:15px 0 8px}
+textarea,select,input{
+ width:100%;padding:14px;border-radius:10px;
+ border:1px solid #444;background:#101529;
+ color:white;font-size:15px;
+}
+textarea{height:110px;resize:vertical}
+button{
+ width:100%;padding:15px;border:0;
+ border-radius:12px;background:#9568e9;
+ color:white;font-size:16px;font-weight:bold;
+ margin-top:15px;
+}
+button:disabled{opacity:.5}
+.preview{
+ background:#101529;border:1px dashed #777;
+ border-radius:12px;padding:18px;text-align:center;
+ margin-top:15px;min-height:100px;
+}
+img{max-width:100%;border-radius:10px}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌙 MoonAI Studio</h1>
+<p>Your Personal AI Video Creator</p>
+</header>
+
+<div class="card">
+<h2>🎬 Text to Video</h2>
+<label>Describe your video</label>
+<textarea id="prompt" placeholder="Describe your dream video..."></textarea>
+
+<label>Video style</label>
+<select id="style">
+<option>3D Cartoon</option>
+<option>Anime</option>
+<option>Realistic</option>
+<option>Kids Animation</option>
+</select>
+
+<label>Duration</label>
+<select id="duration">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+<option>30 seconds</option>
+</select>
+
+<button onclick="generateText()">Generate Video</button>
+<div class="preview" id="textResult">
+Your video will appear here.
+</div>
+</div>
+
+<div class="card">
+<h2>🖼️ Image to Video</h2>
+<label>Upload your picture</label>
+<input type="file" id="photo" accept="image/*"
+onchange="showImage(event)">
+
+<div class="preview" id="imagePreview">
+Your uploaded picture will appear here.
+</div>
+
+<label>Describe the animation</label>
+<textarea id="animation" placeholder="Describe how the picture should move..."></textarea>
+
+<button onclick="generateImage()">Animate Image</button>
+<div class="preview" id="imageResult">
+Your animated video will appear here.
+</div>
+</div>
+
+<div class="card">
+<h2>✨ My Video Studio</h2>
+<p>Text-to-video and image-to-video workspace.</p>
+<p id="status">AI video engine not connected yet.</p>
+</div>
+
+<footer>Made with 🌙 MoonAI Studio</footer>
+
+<script>
+function generateText(){
+ const prompt=document.getElementById("prompt").value.trim();
+ if(!prompt){alert("Please enter a video description.");return;}
+ document.getElementById("textResult").innerText=
+ "Your prompt is ready! Connect an AI video generation engine to create the actual video.";
+}
+function showImage(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ document.getElementById("imagePreview").innerHTML=
+ '<img src="'+url+'" alt="Uploaded image">';
+}
+function generateImage(){
+ const file=document.getElementById("photo").files[0];
+ if(!file){alert("Please upload a picture first.");return;}
+ document.getElementById("imageResult").innerText=
+ "Your picture is ready! Connect an AI video generation engine to animate it.";
+}
+</script>
+</body>
+</html>
